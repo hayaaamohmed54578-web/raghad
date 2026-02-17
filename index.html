@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Eternal Timeline</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Cairo', sans-serif;
+  background:url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop") no-repeat center/cover;
+  color:white;
+}
+
+/* overlay */
+.overlay{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+}
+
+/* container */
+.container{
+  position:relative;
+  z-index:2;
+  padding:40px 20px;
+  max-width:900px;
+  margin:auto;
+}
+
+/* password */
+#lock{
+  position:fixed;
+  width:100%;height:100%;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+input{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff2e63;
+  color:white;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* card */
+.card{
+  background:rgba(255,255,255,0.08);
+  border-radius:30px;
+  overflow:hidden;
+  margin:20px 0;
+  backdrop-filter: blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.02);
+}
+
+.card img{
+  width:100%;
+}
+
+/* text */
+.text{
+  padding:20px;
+  line-height:2;
+  text-align:right;
+}
+
+/* countdown */
+.counter{
+  display:flex;
+  justify-content:space-around;
+  margin-bottom:30px;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.box{
+  background:rgba(255,255,255,0.1);
+  padding:15px;
+  border-radius:20px;
+  text-align:center;
+  min-width:70px;
+}
+
+.box span{
+  font-size:24px;
+  font-weight:bold;
+}
+
+/* music button */
+.music{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:60px;
+  height:60px;
+  background:#ff2e63;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,0,100,0.5);
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الباسورد -->
+<div id="lock">
+  <h2>ادخل الباسورد ❤️</h2>
+  <input type="password" id="pass">
+  <button onclick="check()">دخول</button>
+</div>
+
+<div class="overlay"></div>
+
+<div class="container" id="main" style="display:none">
+
+  <!-- العداد -->
+  <div class="counter">
+    <div class="box"><span id="days">0</span><br>يوم</div>
+    <div class="box"><span id="hours">0</span><br>ساعة</div>
+    <div class="box"><span id="minutes">0</span><br>دقيقة</div>
+    <div class="box"><span id="seconds">0</span><br>ثانية</div>
+  </div>
+
+  <!-- الصورة 1 -->
+  <div class="card">
+    <img src="https://files.catbox.moe/ltnxma.jpeg">
+    <div class="text">
+      قيدتني بك حتّى وإن لم تكن موجوداً
+    </div>
+  </div>
+
+  <!-- الصورة 2 -->
+  <div class="card">
+    <img src="https://files.catbox.moe/432e7y.jpeg">
+    <div class="text">
+      يا رجلاً سكنَ الفؤادَ برقةٍ <br>
+      وجعلَ الحياةَ بقربهِ أحلى <br>
+      أحببتُ فيكَ الأمانَ فصرتَ لي <br>
+      بيتًا إذا ضاقتْ بيَ الدنيا
+    </div>
+  </div>
+
+  <!-- الصورة 3 -->
+  <div class="card">
+    <img src="https://files.catbox.moe/kg1b6p.jpeg">
+    <div class="text">
+      أحبك يا من في هواهُ حياتي <br>
+      ومن دونهِ ما للوجودِ ثباتُ <br>
+      إذا غبتَ عن عيني تضيقُ مسافتي <br>
+      ويثقلُ صدري، وتبكي المسافاتُ <br>
+      وجودكَ يكفيني من الكونِ كلِّهِ <br>
+      فأنتَ لقلبي وطنٌ وحياةُ
+    </div>
+  </div>
+
+</div>
+
+<!-- الصوت -->
+<audio id="song" loop>
+  <source src="https://files.catbox.moe/3undil.mp4">
+</audio>
+
+<!-- زر الموسيقى -->
+<div class="music" onclick="toggle()">🎵</div>
+
+<script>
+
+// الباسورد
+function check(){
+  if(document.getElementById("pass").value==="doctor Hussein"){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("main").style.display="block";
+    document.getElementById("song").play();
+  }else{
+    alert("غلط ❌");
+  }
+}
+
+// العداد
+let startDate = new Date("2024-07-23");
+
+setInterval(()=>{
+  let now = new Date();
+  let diff = now - startDate;
+
+  let d = Math.floor(diff/(1000*60*60*24));
+  let h = Math.floor(diff/(1000*60*60)%24);
+  let m = Math.floor(diff/(1000*60)%60);
+  let s = Math.floor(diff/1000%60);
+
+  document.getElementById("days").innerText=d;
+  document.getElementById("hours").innerText=h;
+  document.getElementById("minutes").innerText=m;
+  document.getElementById("seconds").innerText=s;
+},1000);
+
+// تشغيل/ايقاف الصوت
+let playing=true;
+function toggle(){
+  let s=document.getElementById("song");
+  if(playing){s.pause()}else{s.play()}
+  playing=!playing;
+}
+
+</script>
+
+</body>
+</html>
